@@ -159,6 +159,7 @@ jobs:
         uses: hendrikmuhs/ccache-action@v1.2
         with:
           key: ${{ github.job }}-${{ matrix.runs-on }}-${{ matrix.arch }}-${{ matrix.release }}-${{ matrix.gcc }}-${{ matrix.clang }}
+          install: ${{ matrix.runs-on == 'macos-15-intel' && 'binary' || 'detect' }}
 
       - name: Enable MSVC for meson when building NumPy
         if : startsWith(matrix.python, 'pypy-3.10') && matrix.runs-on == 'windows-latest'
