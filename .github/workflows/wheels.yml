@@ -64,7 +64,7 @@ jobs:
         include:
           - runs-on: ubuntu-latest
             cibw-arch: manylinux_x86_64
-          - runs-on: ubuntu-latest
+          - runs-on: ubuntu-24.04
             cibw-arch: manylinux_i686
           - runs-on: ubuntu-latest
             cibw-arch: musllinux_x86_64
