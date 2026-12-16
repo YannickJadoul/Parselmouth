@@ -119,9 +119,9 @@ jobs:
           echo "CIBW_BUILD=*-${{ matrix.cibw-arch }}" >> $GITHUB_ENV
           echo "CIBW_SKIP=cp314t-*" >> $GITHUB_ENV
           echo "CIBW_ENABLE=pypy pypy-eol" >> $GITHUB_ENV
-          echo "CIBW_MANYLINUX_X86_64_IMAGE=manylinux2014" >> $GITHUB_ENV
-          echo "CIBW_MANYLINUX_I686_IMAGE=manylinux2014" >> $GITHUB_ENV
-          echo "CIBW_MANYLINUX_AARCH64_IMAGE=manylinux2014" >> $GITHUB_ENV
+          echo "CIBW_MANYLINUX_X86_64_IMAGE=manylinux_2_28" >> $GITHUB_ENV
+          echo "CIBW_MANYLINUX_I686_IMAGE=manylinux_2_28" >> $GITHUB_ENV
+          echo "CIBW_MANYLINUX_AARCH64_IMAGE=manylinux_2_28" >> $GITHUB_ENV
           CIBW_ENVIRONMENT_COMMON="SKBUILD_CMAKE_ARGS=\"-DPREBUILT_DEPENDENCIES=\$(python -c 'import os; print(os.getcwd().replace(os.path.sep, '/'))')/build_dependencies\" CMAKE_BUILD_PARALLEL_LEVEL=4"
           echo "CIBW_ENVIRONMENT=$CIBW_ENVIRONMENT_COMMON" >> $GITHUB_ENV
           echo "CIBW_ENVIRONMENT_LINUX=$CIBW_ENVIRONMENT_COMMON PIP_ONLY_BINARY='numpy'" >> $GITHUB_ENV
@@ -159,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: rtd-wheel
-          path: wheelhouse/praat_parselmouth-*-cp313-cp313-*manylinux2014_x86_64*.whl
+          path: wheelhouse/praat_parselmouth-*-cp313-cp313-*manylinux_2_28_x86_64*.whl
           if-no-files-found: error
 
   trigger_rtd:
