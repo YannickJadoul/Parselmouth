@@ -9,6 +9,7 @@ Parselmouth can be used in various contexts to combine Praat functionality with 
     examples/plotting
     examples/batch_processing
     examples/pitch_manipulation
+    examples/cross_correlation
     examples/psychopy_experiments
     examples/web_service
 
